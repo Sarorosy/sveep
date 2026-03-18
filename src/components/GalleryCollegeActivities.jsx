@@ -15,8 +15,15 @@ const GalleryCollegeActivities = () => {
                 const response = await fetch(`${API_BASE_URL}/api/common/college-activities?page=${page}`);
                 const data = await response.json();
                 if (data.success) {
-                    setActivities(data.data);
-                    setTotalPages(data.total || 1);
+                    const parsedData = data.data.map(item => ({
+                        ...item,
+                        upload_photos: item.upload_photos
+                            ? JSON.parse(item.upload_photos)
+                            : []
+                    }));
+
+                    setActivities(parsedData);
+                    setTotalPages(Math.ceil(data.total / 30));
                 }
             } catch (error) {
                 console.error("Error fetching college activities:", error);
@@ -71,14 +78,14 @@ const GalleryCollegeActivities = () => {
 
                             <div className="p-6 flex flex-col flex-1">
                                 <div className="flex items-center space-x-2 mb-3">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                                    {/* <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div> */}
                                     <span className="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em]">{activity.college_name}</span>
                                 </div>
-                                
+
                                 <h3 className="text-lg font-bold text-gray-800 mb-2 line-clamp-1 group-hover:text-[#f58420] transition-colors uppercase tracking-tight">
                                     {activity.activity_type}
                                 </h3>
-                                
+
                                 <p className="text-gray-500 text-sm line-clamp-2 mb-6 font-medium leading-relaxed">
                                     {activity.description || "No description provided for this campus initiative."}
                                 </p>

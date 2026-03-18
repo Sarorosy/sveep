@@ -3,6 +3,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../utils/constant";
 
 const CollegeLogin = () => {
     const { login, isAuthenticated, userType, USER_TYPES } = useAuth();
@@ -31,7 +32,7 @@ const CollegeLogin = () => {
         setError("");
 
         try {
-            const response = await fetch("http://localhost:5000/api/college/login", {
+            const response = await fetch(`${API_BASE_URL}/api/college/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

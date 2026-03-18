@@ -3,9 +3,13 @@ import Header from "./Header";
 import Footer from "./Footer";
 import GalleryDepartmentActivities from "./GalleryDepartmentActivities";
 import GalleryCollegeActivities from "./GalleryCollegeActivities";
+import GalleryVoterSelfies from "./GalleryVoterSelfies";
+import { useNavigate, useParams } from "react-router-dom";
+import { API_BASE_URL } from "../utils/constant";
 
 const NumberCounter = ({ end, duration = 2000 }) => {
     const [count, setCount] = useState(0);
+
 
     useEffect(() => {
         let startTimestamp = null;
@@ -24,7 +28,9 @@ const NumberCounter = ({ end, duration = 2000 }) => {
 };
 
 const Gallery = () => {
-    const [activeTab, setActiveTab] = useState("department");
+    const navigate = useNavigate();
+    const {tabId}= useParams();
+    const [activeTab, setActiveTab] = useState(tabId || "department");
     const [stats, setStats] = useState({
         total_students: 0,
         total_selfies: 0,
@@ -35,7 +41,7 @@ const Gallery = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const response = await fetch("http://localhost:5000/api/common/stats");
+                const response = await fetch(`${API_BASE_URL}/api/common/stats`);
                 const data = await response.json();
                 if (data.success) {
                     setStats(data.stats);
@@ -100,16 +106,22 @@ const Gallery = () => {
             <div className="w-full bg-white border-b border-gray-200 shadow-sm relative z-20 overflow-x-auto whitespace-nowrap">
                 <div className="max-w-7xl mx-auto px-6 flex justify-between text-sm font-semibold">
                     <button
-                        onClick={() => setActiveTab('department')}
+                        onClick={() => {
+                            navigate('/gallery/department')
+                            setActiveTab('department')
+
+                        }}
                         className={`py-4 px-4 sm:px-8 flex items-center space-x-2 border-b-[3px] transition ${activeTab === 'department' ? 'border-[#f58420] text-[#f58420]' : 'border-transparent text-gray-500 hover:text-gray-800'}`}
                     >
                         <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                         <span>Department Activities</span>
-                        {activeTab === 'department' && <span className="ml-2 bg-orange-100 text-orange-600 text-[10px] px-2 py-0.5 rounded-full border border-orange-200">{stats.total_activities}</span>}
                     </button>
 
                     <button
-                        onClick={() => setActiveTab('college')}
+                        onClick={() => {
+                            navigate('/gallery/college')
+                            setActiveTab('college')
+                        }}
                         className={`py-4 px-4 sm:px-8 flex items-center space-x-2 border-b-[3px] transition ${activeTab === 'college' ? 'border-[#f58420] text-[#f58420]' : 'border-transparent text-gray-500 hover:text-gray-800'}`}
                     >
                         <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
@@ -125,11 +137,15 @@ const Gallery = () => {
                     </button> */}
 
                     <button
-                        onClick={() => setActiveTab('selfie')}
+                        onClick={() => {
+                            navigate('/gallery/selfie')
+                            setActiveTab('selfie')
+                        }}
                         className={`py-4 px-4 sm:px-8 flex items-center space-x-2 border-b-[3px] transition ${activeTab === 'selfie' ? 'border-[#f58420] text-[#f58420]' : 'border-transparent text-gray-500 hover:text-gray-800'}`}
                     >
                         <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
                         <span>Voter Selfies</span>
+                        
                     </button>
                 </div>
             </div>
@@ -156,12 +172,7 @@ const Gallery = () => {
                             <span className="font-bold text-xs uppercase tracking-widest">Student Activities Coming Soon</span>
                         </div>
                     )}
-                    {activeTab === 'selfie' && (
-                        <div className="w-full text-center py-20 text-gray-400 border-2 border-dashed border-gray-200 rounded-2xl bg-white">
-                            <svg className="w-12 h-12 mx-auto mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
-                            <span className="font-bold text-xs uppercase tracking-widest">Voter Selfies Coming Soon</span>
-                        </div>
-                    )}
+                    {activeTab === 'selfie' && <GalleryVoterSelfies />}
                 </div>
             </div>
 

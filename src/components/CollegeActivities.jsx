@@ -34,7 +34,7 @@ const CollegeActivities = () => {
     useEffect(() => {
         const fetchActivities = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/college/activities/${user?.college_id}`);
+                const response = await fetch(`${API_BASE_URL}/api/college/activities/${user?.college_id}`);
                 const data = await response.json();
                 if (data.success) {
                     setActivities(data.activities);
